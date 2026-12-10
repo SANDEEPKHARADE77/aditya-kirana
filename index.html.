@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Kirana & General Stores | Bhairavwadi, Shirala</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi/Marathi/English legibility -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- QRCode.js for crisp, client-side scannable UPI QR Code generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBlue: '#1E3A8A',
+                        brandBlueDark: '#172554',
+                        brandGold: '#D97706',
+                        brandGoldLight: '#FEF3C7',
+                        brandBg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748B;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-blue-950">
+
+    <!-- =====================================================================
+         STORE CONFIGURATION (Edit Owner Name, Phone & WhatsApp Number Here)
+         ===================================================================== -->
+    <script>
+        const STORE_CONFIG = {
+            storeName: "Aditya Kirana & General Stores",
+            ownerName: "ADITYA KHARADE",
+            phoneDisplay: "+91 70116 74764",
+            phoneRaw: "917011674764",
+            whatsappNumber: "917011674764",
+            upiId: "7011674764@okbizaxis",
+            address: "Main Road, Bhairavwadi, Taluka Shirala, District Sangli, Maharashtra 415410",
+            timings: "Morning 7:00 AM – Night 9:30 PM (Open All 7 Days)"
+        };
+    </script>
+
+    <!-- Custom Notification Toast (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- =====================================================================
+         STICKY NAVIGATION HEADER
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo & Name -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-brandBlue text-white flex items-center justify-center shadow-md group-hover:bg-brandGold transition-colors">
+                        <i class="fa-solid fa-store text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-extrabold text-brandBlue leading-tight tracking-tight">
+                            Aditya Kirana & General
+                        </span>
+                        <span class="block text-xs font-semibold text-brandGold tracking-wide">
+                            भैरववाडी • शिराळा • सांगली
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-6 text-base font-semibold text-slate-700">
+                    <a href="#kirana" class="hover:text-brandBlue transition-colors">Kirana &amp; Dairy</a>
+                    <a href="#order-list" class="hover:text-brandBlue transition-colors">Shopping List</a>
+                    <a href="#digital-services" class="hover:text-brandBlue transition-colors">Digital &amp; CSC</a>
+                    <a href="#inquiry" class="hover:text-brandBlue transition-colors">Book / Inquiry</a>
+                    <a href="#upi-payment" class="hover:text-brandBlue transition-colors">UPI QR Pay</a>
+                    <a href="#contact" class="hover:text-brandBlue transition-colors">Address</a>
+                </nav>
+
+                <!-- Quick Call CTA -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="tel:+917011674764" data-phone-link class="inline-flex items-center gap-2 bg-brandBlue hover:bg-brandBlueDark text-white font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-all text-sm sm:text-base">
+                        <i class="fa-solid fa-phone"></i>
+                        <span class="hidden sm:inline">+91 70116 74764</span>
+                        <span class="sm:hidden">Call</span>
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#kirana" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">🛒 Kirana &amp; Dairy (किराणा व डेअरी)</a>
+            <a href="#order-list" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">📝 Quick Order List (ऑर्डर यादी)</a>
+            <a href="#digital-services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">💻 Digital &amp; CSC Services (डिजिटल सेवा)</a>
+            <a href="#inquiry" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">📅 Service Inquiry (चौकशी / बुकिंग)</a>
+            <a href="#upi-payment" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">💳 Online UPI &amp; QR Payment (पेमेंट)</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">📍 Address &amp; Timings (पत्ता व वेळ)</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         1. HERO SECTION
+         ===================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-brandBlue via-blue-900 to-brandBlueDark text-white py-14 sm:py-20">
+        <!-- Subtle decorative pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#FBBF24 1.5px, transparent 1.5px); background-size: 28px 28px;"></div>
+        
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <!-- Location & Owner Badges -->
+                <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                    <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 text-amber-300 px-4 py-1.5 rounded-full text-sm sm:text-base font-semibold">
+                        <i class="fa-solid fa-location-dot text-brandGold"></i>
+                        <span>Bhairavwadi, Tal. Shirala, Dist. Sangli</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-amber-500/20 backdrop-blur-sm border border-amber-400/30 text-white px-4 py-1.5 rounded-full text-sm font-semibold">
+                        <i class="fa-solid fa-user-tie text-amber-300"></i>
+                        <span>Owner: ADITYA KHARADE</span>
+                    </div>
+                </div>
+
+                <!-- Main Store Title -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4">
+                    Aditya Kirana &amp; <span class="text-amber-400">General Stores</span>
+                </h1>
+
+                <!-- Bilingual Tagline -->
+                <p class="text-xl sm:text-2xl font-semibold text-blue-100 mb-3 leading-relaxed">
+                    Aapke Bharose Ki Dukan — Kirana, Dairy &amp; All Digital Services
+                </p>
+                <p class="text-base sm:text-lg text-blue-200 mb-8 leading-relaxed">
+                    आपल्या विश्वासाचे दुकान • शुद्ध किराणा माल, ताजे दूध व डेअरी उत्पादने, झेरॉक्स, ७/१२ उतारा, ऑनलाइन फॉर्म्स आणि शिराळा–मुंबई बस बुकिंग एकाच छताखाली!
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="tel:+917011674764" data-phone-link class="inline-flex items-center justify-center gap-3 bg-brandGold hover:bg-amber-600 text-white font-bold text-lg px-7 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                        <i class="fa-solid fa-phone-volume text-xl"></i>
+                        <span>Call: +91 70116 74764</span>
+                    </a>
+                    <button onclick="openDirectWhatsApp()" class="inline-flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-lg px-7 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>WhatsApp Order / मेसेज</span>
+                    </button>
+                    <a href="#upi-payment" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold text-lg px-6 py-4 rounded-2xl transition-all">
+                        <i class="fa-solid fa-qrcode text-amber-300"></i>
+                        <span>Scan &amp; Pay</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Highlights Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/15">
+                <div class="flex items-center gap-4 bg-white/10 rounded-2xl p-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">Quality Kirana &amp; Grains</h3>
+                        <p class="text-sm text-blue-200">उत्तम प्रतीचे धान्य, डाळी व मसाले</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 bg-white/10 rounded-2xl p-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-print"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">CSC &amp; Digital Center</h3>
+                        <p class="text-sm text-blue-200">७/१२ उतारा, झेरॉक्स व ऑनलाइन कामे</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 bg-white/10 rounded-2xl p-4">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white text-base">Shirala–Mumbai Bus</h3>
+                        <p class="text-sm text-blue-200">खात्रीशीर बस तिकीट बुकिंग सुविधा</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2. GROCERY & DAILY ESSENTIALS + INTERACTIVE SHOPPING LIST
+         ===================================================================== -->
+    <section id="kirana" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block text-brandGold font-bold uppercase tracking-wider text-sm bg-brandGoldLight px-4 py-1 rounded-full mb-3">
+                Daily Needs • दैनंदिन गरजा
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brandBlue mb-3">
+                Grocery &amp; Daily Essentials
+            </h2>
+            <p class="text-lg text-slate-600">
+                किराणा, धान्य, डेअरी आणि घरगुती वस्तू योग्य दरात उपलब्ध. खालील यादीतून वस्तू निवडून थेट WhatsApp वर ऑर्डर पाठवा.
+            </p>
+        </div>
+
+        <!-- 3 Category Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+            <!-- Card 1: Kirana & Grains -->
+            <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-brandGold flex items-center justify-center text-2xl mb-5">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-1">Kirana &amp; Grains</h3>
+                <p class="text-sm font-semibold text-brandGold mb-4">अनाज, डाळी, तेल व मसाले</p>
+                <ul class="space-y-2.5 text-slate-700 text-base">
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> तांदूळ, गहू, ज्वारी, बाजरी (Grains)</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> तूर डाळ, मूग डाळ, हरभरा डाळ (Pulses)</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> गोडेतेल, शेंगदाणा तेल, तूप (Cooking Oils)</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> साखर, गूळ, चहा पावडर व सर्व मसाले</li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Dairy & Cold Drinks -->
+            <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brandBlue flex items-center justify-center text-2xl mb-5">
+                    <i class="fa-solid fa-bottle-water"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-1">Dairy &amp; Cold Drinks</h3>
+                <p class="text-sm font-semibold text-brandBlue mb-4">दूध, दही, आईस्क्रीम व कोल्ड्रिंक्स</p>
+                <ul class="space-y-2.5 text-slate-700 text-base">
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> दररोज ताजे पॅकिंग दूध व दही (Milk &amp; Curd)</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> ताक, लस्सी, पनीर व बटर (Dairy Products)</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> थंडगार कोल्ड्रिंक्स व मिनरल वॉटर</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> विविध फ्लेवर्सचे आईस्क्रीम व कुल्फी</li>
+                </ul>
+            </div>
+
+            <!-- Card 3: Daily Household Items -->
+            <div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-5">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900 mb-1">Daily Household Items</h3>
+                <p class="text-sm font-semibold text-emerald-700 mb-4">घरगुती व जनरल स्टोअर वस्तू</p>
+                <ul class="space-y-2.5 text-slate-700 text-base">
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> आंघोळीचे व कपड्यांचे साबण, डिटर्जंट</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> टूथपेस्ट, शाम्पू, खोबरेल तेल व कॉस्मेटिक्स</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> बिस्किटे, वेफर्स, फरसाण व बेकरी उत्पादने</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i> शालेय वह्या, पेन व पूजा साहित्य</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Interactive Quick Order / Shopping List Builder -->
+        <div id="order-list" class="bg-white rounded-3xl border-2 border-brandBlue/15 shadow-lg overflow-hidden">
+            <div class="bg-brandBlue px-6 sm:px-8 py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold flex items-center gap-2.5">
+                        <i class="fa-solid fa-clipboard-list text-amber-400"></i>
+                        <span>Quick Kirana Order List (किराणा यादी बनवा)</span>
+                    </h3>
+                    <p class="text-blue-200 text-sm sm:text-base mt-1">
+                        खालील वस्तूंवर क्लिक करा किंवा तुमची स्वतःची वस्तू जोडून WhatsApp वर यादी पाठवा.
+                    </p>
+                </div>
+                <span id="selected-count-badge" class="self-start sm:self-center bg-amber-500 text-slate-950 font-extrabold px-4 py-1.5 rounded-full text-sm">
+                    0 Items Selected
+                </span>
+            </div>
+
+            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: Quick Checkable Items & Custom Input -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">
+                            1. Popular Items (टॅप करून निवडा):
+                        </label>
+                        <div id="preset-items-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <!-- Populated cleanly via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Add Custom Item -->
+                    <div class="pt-4 border-t border-slate-200">
+                        <label for="custom-item-input" class="block text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">
+                            2. Add Custom Item &amp; Quantity (इतर वस्तू व प्रमाण लिहा):
+                        </label>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="text" id="custom-item-input" placeholder="उदा. साखर २ किलो, गोडेतेल १ लिटर..." 
+                                class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-brandBlue focus:border-brandBlue">
+                            <button type="button" onclick="addCustomItem()" class="bg-brandBlue hover:bg-brandBlueDark text-white font-bold px-6 py-3 rounded-xl transition-colors shrink-0">
+                                <i class="fa-solid fa-plus mr-1"></i> Add Item
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Live List Preview & Send Button -->
+                <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-slate-800 text-lg">Your Shopping List:</h4>
+                            <button type="button" onclick="clearShoppingList()" class="text-xs font-semibold text-rose-600 hover:underline">
+                                Clear All
+                            </button>
+                        </div>
+                        <ul id="shopping-list-display" class="space-y-2 max-h-56 overflow-y-auto pr-1 text-base text-slate-700">
+                            <li class="text-slate-400 italic text-sm py-6 text-center">
+                                तुमची यादी रिकामी आहे. डाव्या बाजूने वस्तू निवडा.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 space-y-3">
+                        <input type="text" id="list-customer-name" placeholder="तुमचे नाव (Optional Name)" 
+                            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue">
+                        <button type="button" onclick="sendShoppingListWhatsApp()" class="w-full flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base py-3.5 px-5 rounded-xl shadow-md transition-all">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Send List on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. DIGITAL & CSC ONLINE SERVICES SECTION
+         ===================================================================== -->
+    <section id="digital-services" class="py-16 sm:py-20 bg-slate-100/80 border-y border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-brandBlue font-bold uppercase tracking-wider text-sm bg-blue-100 px-4 py-1 rounded-full mb-3">
+                    Aaple Sarkar &amp; CSC Counter • ऑनलाइन सेवा केंद्र
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brandBlue mb-3">
+                    Digital &amp; CSC Online Services
+                </h2>
+                <p class="text-lg text-slate-600">
+                    सर्व प्रकारची शासकीय व निमशासकीय ऑनलाइन कामे, झेरॉक्स, प्रिंटआऊट व तिकीट बुकिंग जलद आणि अचूक करून मिळेल.
+                </p>
+            </div>
+
+            <!-- 7 Specific Services Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-brandGold transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-brandBlue flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-print"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Black &amp; White &amp; Color Xerox / Printouts</h3>
+                        <p class="text-sm font-semibold text-brandGold mb-2">ब्लॅक अँड व्हाईट व कलर झेरॉक्स / प्रिंट</p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            उत्तम दर्जाची झेरॉक्स, WhatsApp व ईमेलवरून तात्काळ डॉक्युमेंट प्रिंटआऊट सुविधा.
+                        </p>
+                    </div>
+                    <button onclick="selectInquiryService('Xerox / Printouts')" class="mt-4 text-left text-sm font-bold text-brandBlue hover:text-brandGold inline-flex items-center gap-1.5">
+                        <span>Inquire Now</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-brandGold transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-brandGold flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Document Lamination</h3>
+                        <p class="text-sm font-semibold text-brandGold mb-2">महत्त्वाची कागदपत्रे लॅमिनेशन</p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            आधार कार्ड, पॅन कार्ड, रेशन कार्ड, शैक्षणिक गुणपत्रिका व प्रमाणपत्रांचे मजबूत लॅमिनेशन.
+                        </p>
+                    </div>
+                    <button onclick="selectInquiryService('Document Lamination')" class="mt-4 text-left text-sm font-bold text-brandBlue hover:text-brandGold inline-flex items-center gap-1.5">
+                        <span>Inquire Now</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-brandGold transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-brandBlue flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Passport Size Urgent Photo Printing</h3>
+                        <p class="text-sm font-semibold text-brandGold mb-2">अर्जंट पासपोर्ट साईज फोटो प्रिंट</p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            केवळ ५ मिनिटांत हाय-क्वालिटी ग्लॉसी पासपोर्ट साईज फोटो व मोबाईल फोटो प्रिंटिंग.
+                        </p>
+                    </div>
+                    <button onclick="selectInquiryService('Passport Size Urgent Photo')" class="mt-4 text-left text-sm font-bold text-brandBlue hover:text-brandGold inline-flex items-center gap-1.5">
+                        <span>Inquire Now</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-brandGold transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">7/12 (Satbara) &amp; 8A Khate Utara Printing</h3>
+                        <p class="text-sm font-semibold text-brandGold mb-2">डिजिटल ७/१२ व ८-अ खाते उतारा</p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            डिजिटल स्वाक्षरी असलेला अधिकृत ७/१२ उतारा, ८-अ खाते उतारा व फेरफार उतारा प्रिंट.
+                        </p>
+                    </div>
+                    <button onclick="selectInquiryService('7/12 (Satbara) & 8A Utara')" class="mt-4 text-left text-sm font-bold text-brandBlue hover:text-brandGold inline-flex items-center gap-1.5">
+                        <span>Inquire Now</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-brandGold transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-brandGold flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Gram Panchayat Forms &amp; Online Form Filling</h3>
+                        <p class="text-sm font-semibold text-brandGold mb-2">ग्रामपंचायत दाखले व ऑनलाइन फॉर्म्स</p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            सर्व प्रकारचे ग्रामपंचायत अर्ज, शासकीय योजनांचे फॉर्म्स, शिष्यवृत्ती व भरती ऑनलाइन अर्ज.
+                        </p>
+                    </div>
+                    <button onclick="selectInquiryService('Gram Panchayat / Online Form')" class="mt-4 text-left text-sm font-bold text-brandBlue hover:text-brandGold inline-flex items-center gap-1.5">
+                        <span>Inquire Now</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:border-brandGold transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-brandBlue flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mb-1">Mobile &amp; DTH Recharge, MSEDCL Bill Payment</h3>
+                        <p class="text-sm font-semibold text-brandGold mb-2">रिचार्ज व महावितरण वीज बिल भरणा</p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            सर्व कंपन्यांचे मोबाईल व डिश टीव्ही रिचार्ज तसेच MSEDCL वीज बिल भरणा पावतीसह.
+                        </p>
+                    </div>
+                    <button onclick="selectInquiryService('Recharge / MSEDCL Electricity Bill')" class="mt-4 text-left text-sm font-bold text-brandBlue hover:text-brandGold inline-flex items-center gap-1.5">
+                        <span>Inquire Now</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 7 (Highlighted Full-Width on Mobile, Centered Span on Large) -->
+                <div class="sm:col-span-2 lg:col-span-3 bg-gradient-to-r from-brandBlue to-blue-900 text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="flex items-start sm:items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl bg-brandGold text-white flex items-center justify-center text-2xl shrink-0 shadow">
+                            <i class="fa-solid fa-bus-simple"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 px-3 py-0.5 rounded-full mb-1.5">
+                                Special Travel Counter • प्रवास बुकिंग
+                            </span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold">
+                                Shirala–Mumbai Bus Ticket Booking (शिराळा–मुंबई बस तिकीट बुकिंग)
+                            </h3>
+                            <p class="text-blue-100 text-sm sm:text-base mt-1">
+                                शिराळा व परिसरातून मुंबई, पुणे व इतर शहरांसाठी आरामदायी लक्झरी आणि एसी/नॉन-एसी स्लीपर बसचे खात्रीशीर सीट बुकिंग.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="selectInquiryService('Shirala–Mumbai Bus Ticket Booking')" class="w-full md:w-auto shrink-0 bg-brandGold hover:bg-amber-600 text-white font-bold px-6 py-3.5 rounded-xl shadow transition-all text-base">
+                        Book Bus Seat <i class="fa-solid fa-ticket ml-1.5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. INTERACTIVE SERVICE INQUIRY / APPOINTMENT FORM
+         ===================================================================== -->
+    <section id="inquiry" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Left Form -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 border border-slate-200 shadow-lg">
+                <span class="inline-block text-brandGold font-bold uppercase tracking-wider text-sm bg-brandGoldLight px-3.5 py-1 rounded-full mb-3">
+                    Quick Inquiry • त्वरित चौकशी
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-brandBlue mb-2">
+                    Service Inquiry &amp; Booking Form
+                </h2>
+                <p class="text-slate-600 text-base mb-6">
+                    तुम्हाला हवी असलेली सेवा निवडा, नाव व मोबाईल नंबर भरा आणि थेट दुकानदारांना WhatsApp मेसेज पाठवा.
+                </p>
+
+                <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="space-y-5">
+                    <div>
+                        <label for="inq-service" class="block text-sm font-bold text-slate-700 mb-1.5">
+                            Select Service (सेवा निवडा) *
+                        </label>
+                        <select id="inq-service" required onchange="updateInquiryPreview()"
+                            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3.5 text-base font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-brandBlue">
+                            <option value="Grocery / Kirana Order">🛒 Grocery / Kirana Order (किराणा ऑर्डर)</option>
+                            <option value="7/12 (Satbara) & 8A Utara">📄 7/12 (Satbara) &amp; 8A Utara (७/१२ व ८-अ उतारा)</option>
+                            <option value="Shirala–Mumbai Bus Ticket Booking">🚌 Shirala–Mumbai Bus Ticket Booking (बस तिकीट बुकिंग)</option>
+                            <option value="Passport Size Urgent Photo">📸 Passport Size Urgent Photo (पासपोर्ट फोटो)</option>
+                            <option value="Xerox / Printouts">🖨️ Xerox / Color Printouts (झेरॉक्स / प्रिंट)</option>
+                            <option value="Document Lamination">🪪 Document Lamination (लॅमिनेशन)</option>
+                            <option value="Gram Panchayat / Online Form">🏛️ Gram Panchayat / Online Form (ऑनलाइन फॉर्म)</option>
+                            <option value="Recharge / MSEDCL Electricity Bill">⚡ Recharge / MSEDCL Bill Payment (रिचार्ज / वीज बिल)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="inq-name" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Full Name (तुमचे पूर्ण नाव) *
+                            </label>
+                            <input type="text" id="inq-name" required oninput="updateInquiryPreview()" placeholder="उदा. राजेश पाटील"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-brandBlue">
+                        </div>
+                        <div>
+                            <label for="inq-mobile" class="block text-sm font-bold text-slate-700 mb-1.5">
+                                Mobile Number (मोबाईल नंबर) *
+                            </label>
+                            <input type="tel" id="inq-mobile" required oninput="updateInquiryPreview()" placeholder="उदा. 98XXXXXXXX"
+                                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-brandBlue">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="inq-notes" class="block text-sm font-bold text-slate-700 mb-1.5">
+                            Additional Details / Date (तपशील किंवा तारीख - Optional)
+                        </label>
+                        <textarea id="inq-notes" rows="3" oninput="updateInquiryPreview()" placeholder="उदा. गट नंबर, प्रवासाची तारीख, किंवा अर्जाचा तपशील..."
+                            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-brandBlue"></textarea>
+                    </div>
+
+                    <!-- Prominent Important Note Callout for Document/Photo Attachment -->
+                    <div class="bg-amber-50 border-l-4 border-brandGold rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-2xs">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-brandGold flex items-center justify-center text-xl shrink-0 mt-0.5">
+                            <i class="fa-solid fa-paperclip"></i>
+                        </div>
+                        <div class="text-sm sm:text-base leading-relaxed">
+                            <p class="font-extrabold text-amber-950">
+                                महत्त्वाची सूचना (Important Note):
+                            </p>
+                            <p class="font-semibold text-amber-900 mt-0.5">
+                                WhatsApp उघडल्यानंतर तुमची PDF फाईल, फोटो किंवा कागदपत्रे तिथे लगेच अटॅच करून पाठवा!
+                            </p>
+                            <p class="text-xs sm:text-sm text-amber-800 mt-1">
+                                (After WhatsApp opens, please attach and send your PDF file, photo, or document immediately!)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button type="submit" class="flex-1 flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg py-4 px-6 rounded-xl shadow-md transition-all">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>Send via WhatsApp</span>
+                        </button>
+                        <button type="button" onclick="copyInquiryText()" class="flex items-center justify-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base py-4 px-5 rounded-xl border border-slate-300 transition-all">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Copy Message</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right: Instant Message Preview & Merchant UPI QR Payment Card -->
+            <div id="upi-payment" class="lg:col-span-5 space-y-6 scroll-mt-24">
+                <!-- Google Pay / BHIM UPI Merchant QR Payment Card -->
+                <div class="bg-white rounded-3xl border-2 border-brandBlue/20 shadow-xl overflow-hidden">
+                    <!-- Google Pay Style 4-Color Top Accent Bar -->
+                    <div class="grid grid-cols-4 h-2">
+                        <div class="bg-blue-600"></div>
+                        <div class="bg-emerald-500"></div>
+                        <div class="bg-amber-400"></div>
+                        <div class="bg-rose-500"></div>
+                    </div>
+
+                    <div class="p-6 sm:p-7 text-center">
+                        <!-- Header Badge -->
+                        <div class="inline-flex items-center justify-center gap-2 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-blue-50 text-brandBlue flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </span>
+                            <span class="text-lg font-extrabold text-slate-900 tracking-tight">Google Pay &amp; UPI Merchant</span>
+                        </div>
+
+                        <h3 class="text-xl font-extrabold text-brandBlue">Aditya Kirana &amp; General Stores</h3>
+                        <p class="text-sm font-semibold text-slate-600 mt-0.5">+91 70116 74764 • Scan &amp; Pay</p>
+
+                        <!-- Generated Scannable QR Code Container -->
+                        <div class="my-5 flex justify-center">
+                            <div class="p-4 bg-white rounded-2xl border-2 border-slate-200 shadow-inner inline-block">
+                                <div id="upi-qrcode-container" class="flex items-center justify-center"></div>
+                            </div>
+                        </div>
+
+                        <!-- UPI ID Copy Box -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-2 mb-4">
+                            <div class="text-left overflow-hidden">
+                                <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Official UPI ID</span>
+                                <span id="upi-id-text" class="block text-sm sm:text-base font-extrabold text-slate-900 truncate">7011674764@okbizaxis</span>
+                            </div>
+                            <button type="button" onclick="copyUpiId()" class="shrink-0 bg-brandBlue hover:bg-brandBlueDark text-white text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Copy UPI ID</span>
+                            </button>
+                        </div>
+
+                        <!-- Optional Amount & Direct "Pay via UPI App" Button -->
+                        <div class="space-y-3 text-left bg-blue-50/70 p-4 rounded-2xl border border-blue-100">
+                            <label for="upi-amount-input" class="block text-xs font-bold uppercase tracking-wider text-brandBlue">
+                                Enter Amount ₹ (ऐच्छिक रक्कम - Optional):
+                            </label>
+                            <div class="flex gap-2">
+                                <div class="relative flex-1">
+                                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 font-bold">₹</span>
+                                    <input type="number" id="upi-amount-input" min="1" step="any" placeholder="0.00"
+                                        class="w-full rounded-xl border border-slate-300 bg-white pl-8 pr-3 py-2.5 text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brandBlue">
+                                </div>
+                                <a id="pay-via-upi-btn" href="upi://pay?pa=7011674764@okbizaxis&pn=Aditya%20Kirana%20%26%20General%20Stores&cu=INR" onclick="handleDirectUpiPay(event)"
+                                    class="shrink-0 inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl shadow transition-all text-sm sm:text-base">
+                                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                                    <span>Pay via UPI App</span>
+                                </a>
+                            </div>
+                            <p class="text-[11px] text-slate-500">
+                                मोबाईलवर GPay, PhonePe, Paytm किंवा BHIM अ‍ॅप थेट उघडण्यासाठी बटण दाबा.
+                            </p>
+                        </div>
+
+                        <!-- Supported UPI Logos Strip -->
+                        <div class="grid grid-cols-4 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
+                            <div class="bg-slate-50 rounded-lg py-1.5 px-1 border border-slate-200">
+                                <span class="text-xs font-extrabold text-blue-600">G Pay</span>
+                            </div>
+                            <div class="bg-slate-50 rounded-lg py-1.5 px-1 border border-slate-200">
+                                <span class="text-xs font-extrabold text-purple-700">PhonePe</span>
+                            </div>
+                            <div class="bg-slate-50 rounded-lg py-1.5 px-1 border border-slate-200">
+                                <span class="text-xs font-extrabold text-sky-600">Paytm</span>
+                            </div>
+                            <div class="bg-slate-50 rounded-lg py-1.5 px-1 border border-slate-200">
+                                <span class="text-xs font-extrabold text-emerald-700">BHIM UPI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live WhatsApp Preview Card -->
+                <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-lg">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                            <h3 class="font-bold text-base tracking-wide text-slate-200">Instant Inquiry Preview</h3>
+                        </div>
+                        <span class="text-xs text-slate-400">Live Format</span>
+                    </div>
+                    <pre id="inquiry-preview-box" class="whitespace-pre-wrap font-sans text-sm sm:text-base text-emerald-200 bg-slate-800/80 rounded-2xl p-4 border border-slate-700 leading-relaxed"></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. STORE TIMINGS, ADDRESS & FOOTER
+         ===================================================================== -->
+    <footer id="contact" class="bg-brandBlueDark text-white pt-16 pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/15">
+                <!-- Column 1: Store Identity -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 rounded-xl bg-brandGold text-white flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold leading-tight">Aditya Kirana &amp; General Stores</h3>
+                            <p class="text-xs text-amber-300 font-semibold">आदित्य किराणा अँड जनरल स्टोअर्स</p>
+                        </div>
+                    </div>
+                    <p class="text-blue-200 text-base leading-relaxed mb-4">
+                        भैरववाडी व परिसरातील ग्राहकांच्या सेवेत सदैव तत्पर. उत्तम दर्जाचा किराणा माल, डेअरी उत्पादने आणि सर्व डिजिटल सेवांचे एकमेव विश्वासार्ह ठिकाण.
+                    </p>
+                    <div class="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-xl text-sm text-amber-300 font-semibold">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span id="footer-owner-name">Owner: ADITYA KHARADE</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: Store Timings & Contact -->
+                <div>
+                    <h4 class="text-lg font-bold text-amber-400 mb-4 uppercase tracking-wider">
+                        Store Timings &amp; Contact
+                    </h4>
+                    <ul class="space-y-4 text-blue-100 text-base">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-regular fa-clock text-brandGold text-xl mt-0.5"></i>
+                            <div>
+                                <span class="block font-bold text-white">दुकान उघडण्याची वेळ (Timings):</span>
+                                <span id="footer-timings">Morning 7:00 AM – Night 9:30 PM</span>
+                                <span class="block text-sm text-emerald-300 font-semibold">आठवड्याचे सातही दिवस सुरू (Open All Days)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-phone text-brandGold text-xl mt-0.5"></i>
+                            <div>
+                                <span class="block font-bold text-white">संपर्क नंबर (Phone / WhatsApp):</span>
+                                <a href="tel:+917011674764" data-phone-link id="footer-phone-text" class="text-lg font-bold text-amber-300 hover:underline">
+                                    +91 70116 74764
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Full Address -->
+                <div>
+                    <h4 class="text-lg font-bold text-amber-400 mb-4 uppercase tracking-wider">
+                        Store Address (पत्ता)
+                    </h4>
+                    <div class="flex items-start gap-3 text-blue-100 text-base mb-5">
+                        <i class="fa-solid fa-location-dot text-brandGold text-xl mt-1"></i>
+                        <p id="footer-address" class="leading-relaxed">
+                            Main Road, Bhairavwadi,<br>
+                            Taluka Shirala, District Sangli,<br>
+                            Maharashtra – 415410
+                        </p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Bhairavwadi+Shirala+Sangli+Maharashtra+415410" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3 rounded-xl transition-all text-sm">
+                        <i class="fa-solid fa-map-location-dot text-amber-400"></i>
+                        <span>View on Google Maps</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-blue-300">
+                <p>&copy; <span id="current-year">2026</span> Aditya Kirana &amp; General Stores, Bhairavwadi. All Rights Reserved.</p>
+                <p class="text-xs text-blue-400">Main Road, Bhairavwadi, Tal. Shirala, Dist. Sangli (MH 415410)</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT FOR INTERACTIVITY
+         ===================================================================== -->
+    <script>
+        // Preset Grocery Items (Bilingual for easy tapping)
+        const PRESET_GROCERIES = [
+            "तांदूळ (Rice)",
+            "गहू (Wheat)",
+            "तूर डाळ (Tur Dal)",
+            "मूग डाळ (Moong Dal)",
+            "गोडेतेल (Cooking Oil)",
+            "साखर (Sugar)",
+            "गूळ (Jaggery)",
+            "चहा पावडर (Tea)",
+            "मीठ (Salt)",
+            "ताजे दूध (Milk)",
+            "दही / ताक (Curd)",
+            "बिस्किटे (Biscuits)",
+            "आंघोळीचा साबण (Soap)",
+            "डिटर्जंट पावडर (Detergent)",
+            "खोबरेल तेल (Hair Oil)"
+        ];
+
+        let selectedItems = [];
+
+        // Initialize Page on Load
+        document.addEventListener("DOMContentLoaded", () => {
+            // Populate dynamic config values
+            document.getElementById("footer-owner-name").textContent = `Owner: ${STORE_CONFIG.ownerName}`;
+            document.getElementById("footer-phone-text").textContent = STORE_CONFIG.phoneDisplay;
+            document.getElementById("footer-timings").textContent = STORE_CONFIG.timings;
+            document.getElementById("upi-id-text").textContent = STORE_CONFIG.upiId;
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+
+            document.querySelectorAll("[data-phone-link]").forEach(el => {
+                el.setAttribute("href", `tel:+${STORE_CONFIG.phoneRaw}`);
+            });
+
+            renderUpiQrCode();
+            renderPresetItems();
+            updateInquiryPreview();
+        });
+
+        // Build Official UPI Payment URI
+        function buildUpiPaymentUri(amount = "") {
+            const baseUri = `upi://pay?pa=${encodeURIComponent(STORE_CONFIG.upiId)}&pn=${encodeURIComponent(STORE_CONFIG.storeName)}&cu=INR`;
+            const parsedAmount = parseFloat(amount);
+            if (!isNaN(parsedAmount) && parsedAmount > 0) {
+                return `${baseUri}&am=${parsedAmount.toFixed(2)}`;
+            }
+            return baseUri;
+        }
+
+        // Render Scannable QR Code for 7011674764@okbizaxis
+        function renderUpiQrCode() {
+            const qrContainer = document.getElementById("upi-qrcode-container");
+            if (!qrContainer) return;
+            qrContainer.innerHTML = "";
+            const upiUri = buildUpiPaymentUri();
+
+            if (typeof QRCode !== "undefined") {
+                new QRCode(qrContainer, {
+                    text: upiUri,
+                    width: 196,
+                    height: 196,
+                    colorDark: "#0F172A",
+                    colorLight: "#FFFFFF",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } else {
+                // Fallback if CDN fails
+                qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=196x196&data=${encodeURIComponent(upiUri)}" alt="UPI QR Code for ${STORE_CONFIG.upiId}" class="w-48 h-48 rounded-lg">`;
+            }
+        }
+
+        // Copy UPI ID to Clipboard
+        function copyUpiId() {
+            const tempArea = document.createElement("textarea");
+            tempArea.value = STORE_CONFIG.upiId;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempArea);
+            showToast(`UPI ID कॉपी झाला: ${STORE_CONFIG.upiId}`);
+        }
+
+        // Handle Direct UPI App Deep Link
+        function handleDirectUpiPay(event) {
+            const amountVal = document.getElementById("upi-amount-input").value;
+            const upiLink = buildUpiPaymentUri(amountVal);
+            event.currentTarget.setAttribute("href", upiLink);
+            showToast("UPI पेमेंट अ‍ॅप उघडत आहे... (Opening UPI App)");
+        }
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+        document.querySelectorAll(".mobile-nav-link").forEach(link => {
+            link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+        });
+
+        // Custom Toast Notification Helper
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            const bgColor = type === "error" ? "bg-rose-600" : "bg-slate-900 border border-emerald-500";
+            const icon = type === "error" ? "fa-circle-exclamation text-white" : "fa-circle-check text-emerald-400";
+
+            toast.className = `${bgColor} text-white px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-lg"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Render Checkable Grocery Chips
+        function renderPresetItems() {
+            const grid = document.getElementById("preset-items-grid");
+            grid.innerHTML = PRESET_GROCERIES.map(item => {
+                const isSelected = selectedItems.includes(item);
+                return `
+                    <button type="button" onclick="toggleGroceryItem('${item.replace(/'/g, "\\'")}')"
+                        class="text-left px-3.5 py-2.5 rounded-xl border text-sm font-semibold transition-all flex items-center justify-between gap-2 ${
+                            isSelected 
+                            ? 'bg-blue-50 border-brandBlue text-brandBlue shadow-sm' 
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                        }">
+                        <span class="truncate">${item}</span>
+                        <i class="fa-solid ${isSelected ? 'fa-square-check text-brandBlue' : 'fa-square text-slate-300'} text-base shrink-0"></i>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        // Toggle Item Selection
+        function toggleGroceryItem(item) {
+            if (selectedItems.includes(item)) {
+                selectedItems = selectedItems.filter(i => i !== item);
+            } else {
+                selectedItems.push(item);
+            }
+            renderPresetItems();
+            renderShoppingList();
+        }
+
+        // Add Custom Item
+        function addCustomItem() {
+            const input = document.getElementById("custom-item-input");
+            const val = input.value.trim();
+            if (!val) {
+                showToast("कृपया वस्तूचे नाव लिहा (Please enter an item name).", "error");
+                return;
+            }
+            if (!selectedItems.includes(val)) {
+                selectedItems.push(val);
+                renderShoppingList();
+                showToast(`Added: ${val}`);
+            }
+            input.value = "";
+            input.focus();
+        }
+
+        // Allow Enter key on Custom Item Input
+        document.getElementById("custom-item-input").addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                addCustomItem();
+            }
+        });
+
+        // Remove Single Item from Shopping List
+        function removeShoppingItem(index) {
+            selectedItems.splice(index, 1);
+            renderPresetItems();
+            renderShoppingList();
+        }
+
+        // Clear All Items
+        function clearShoppingList() {
+            selectedItems = [];
+            renderPresetItems();
+            renderShoppingList();
+        }
+
+        // Render Selected Shopping List
+        function renderShoppingList() {
+            const listEl = document.getElementById("shopping-list-display");
+            const badge = document.getElementById("selected-count-badge");
+            badge.textContent = `${selectedItems.length} Item${selectedItems.length === 1 ? '' : 's'} Selected`;
+
+            if (selectedItems.length === 0) {
+                listEl.innerHTML = `<li class="text-slate-400 italic text-sm py-6 text-center">तुमची यादी रिकामी आहे. डाव्या बाजूने वस्तू निवडा.</li>`;
+                return;
+            }
+
+            listEl.innerHTML = selectedItems.map((item, idx) => `
+                <li class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
+                    <span class="font-medium text-slate-800">${idx + 1}. ${item}</span>
+                    <button type="button" onclick="removeShoppingItem(${idx})" aria-label="Remove item" class="text-slate-400 hover:text-rose-600 p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </li>
+            `).join("");
+        }
+
+        // Send Shopping List via WhatsApp
+        function sendShoppingListWhatsApp() {
+            if (selectedItems.length === 0) {
+                showToast("कृपया किमान एक वस्तू निवडा (Please select at least one item).", "error");
+                return;
+            }
+            const customerName = document.getElementById("list-customer-name").value.trim() || "Customer";
+            const itemsFormatted = selectedItems.map((item, idx) => `${idx + 1}. ${item}`).join("\n");
+            const msg = `नमस्कार *Aditya Kirana & General Stores*,\nमाझी किराणा ऑर्डर यादी खालीलप्रमाणे आहे:\n\n*ग्राहकाचे नाव:* ${customerName}\n*यादी:*\n${itemsFormatted}\n\nकृपया माल तयार ठेवावा. धन्यवाद!`;
+
+            const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // Direct Hero WhatsApp Button
+        function openDirectWhatsApp() {
+            const msg = `नमस्कार *Aditya Kirana & General Stores, Bhairavwadi*! मला दुकान / डिजिटल सेवेबद्दल माहिती हवी आहे.`;
+            const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // Jump to Inquiry Form with Pre-selected Service
+        function selectInquiryService(serviceName) {
+            const select = document.getElementById("inq-service");
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value.toLowerCase().includes(serviceName.toLowerCase().split(" ")[0])) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            updateInquiryPreview();
+            document.getElementById("inquiry").scrollIntoView({ behavior: "smooth" });
+            showToast(`Selected: ${serviceName}`);
+        }
+
+        // Build Formatted Inquiry Message
+        function getFormattedInquiryMessage() {
+            const service = document.getElementById("inq-service").value;
+            const name = document.getElementById("inq-name").value.trim() || "[तुमचे नाव]";
+            const mobile = document.getElementById("inq-mobile").value.trim() || "[मोबाईल नंबर]";
+            const notes = document.getElementById("inq-notes").value.trim();
+
+            let text = `नमस्कार *Aditya Kirana & General Stores*,\nमला खालील सेवेबद्दल चौकशी / बुकिंग करायची आहे:\n\n`;
+            text += `*सेवा (Service):* ${service}\n`;
+            text += `*नाव (Name):* ${name}\n`;
+            text += `*मोबाईल (Mobile):* ${mobile}\n`;
+            if (notes) {
+                text += `*तपशील (Details):* ${notes}\n`;
+            }
+            text += `\n📎 *सूचना:* मी माझी PDF फाईल / फोटो / कागदपत्रे खाली अटॅच करून पाठवत आहे.\n(Attaching my PDF/photo/document below.)\n\nकृपया संपर्क साधावा. धन्यवाद!`;
+            return text;
+        }
+
+        // Update Live Preview Box
+        function updateInquiryPreview() {
+            document.getElementById("inquiry-preview-box").textContent = getFormattedInquiryMessage();
+        }
+
+        // Submit Inquiry Form to WhatsApp
+        function handleInquirySubmit(event) {
+            event.preventDefault();
+            const message = getFormattedInquiryMessage();
+            const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // Copy Inquiry Message to Clipboard (iFrame safe)
+        function copyInquiryText() {
+            const text = getFormattedInquiryMessage();
+            const tempArea = document.createElement("textarea");
+            tempArea.value = text;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempArea);
+            showToast("मेसेज कॉपी झाला आहे! (Inquiry message copied)");
+        }
+    </script>
+</body>
+</html>
